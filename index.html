@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Efficient Multi-Agent LLM-based Planning: A Reinforced Approach">
+  <meta name="keywords" content="ReAd, LLM, Embodied Multi-Agent Collaboration">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Towards Efficient LLM Grounding for Embodied Multi-Agent Collaboration</title>
+
+  
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.ico">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+  <div class="root-div">  
+      <section class="hero">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <h1 class="title is-1 publication-title">Towards Efficient LLM Grounding for<br>Embodied Multi-Agent Collaboration</h1>
+                <div class="is-size-4">
+                    <h3 class="author-block"><strong>ACL 2025</strong></h3>
+                <div class="is-size-5 publication-authors">
+                    <span class="author-block">
+                        <a href="https://github.com/breez3young">Yang Zhang</a><sup>1</sup>,</span>
+                    <span class="author-block">
+                        Shixin Yang<sup>2</sup>,</span>
+                    <span class="author-block">
+                        <a href="https://baichenjia.github.io/">Chenjia Bai</a><sup>3*</sup>,
+                    </span>
+                    <span class="author-block">
+                        <a href="https://person.zju.edu.cn/en/wufei">Fei Wu</a><sup>4</sup>,
+                    </span>
+                    <span class="author-block">
+                        Xiu Li<sup>1</sup>,
+                    </span>
+                    <span class="author-block">
+                        Zhen Wang</a><sup>2</sup>,
+                    </span>
+                    <span class="author-block">
+                        Xuelong Li</a><sup>3</sup>,
+                    </span>
+                </div>
+
+                <div class="is-size-5 publication-authors">
+                    <span class="author-block"><sup>1</sup>Tsinghua University,</span>
+                    <span class="author-block"><sup>2</sup>Northwestern Polytechnical University,</span>
+                    <span class="author-block"><sup>3</sup>Institute of Artificial Intelligence (TeleAI), China Telecom,</span>
+                    <span class="author-block"><sup>4</sup>Zhejiang University,</span>
+                    <span class="author-block"><sup>5</sup>Shenzhen Research Institute of Northwestern Polytechnical University</span>
+                    <br> <sup>*</sup>Corresponding author
+                </div>
+
+                <div class="column has-text-centered">
+                  <div class="publication-links">
+                    <!-- PDF Link. -->
+                    <span class="link-block">
+                      <a href="https://arxiv.org/pdf/2405.14314"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+                    <span class="link-block">
+                      <a href="https://arxiv.org/pdf/2405.14314"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="ai ai-arxiv"></i>
+                        </span>
+                        <span>arXiv</span>
+                      </a>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom: 0.5rem;">
+        <div class="container is-max-desktop">
+          <!-- Abstract. -->
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Abstract</h2>
+              <div class="content has-text-justified">
+                <p>
+                  Grounding the reasoning ability of large language models (LLMs) on embodied agents is 
+                  challenging due to the complexity of the physical world. Especially, LLM planning for
+                  multi-agent collaboration requires communication of agents and credit assignment of 
+                  total feedback. Thus existing methods relying on physical verification or self-reflection suffer from excessive querying of LLMs.
+                </p>
+                <p>
+                  In this paper, we propose a novel framework for <strong>multi-agent collaboration</strong> that adopts
+                  <strong>Reinforced Advantage feedback (ReAd)</strong> for the self-refinement of plans. Specifically, 
+                  we perform critic regression to learn a sequential advantage function from LLM-planned 
+                  data, and then treat the LLM planner as an optimizer to generate actions that maximize 
+                  the advantage function, which endows LLM with the foresight to discern whether the action 
+                  contributes to accomplishing the final task.
+                </p>
+                <p>
+                  We provide theoretical analysis by extending advantage-weighted regression in reinforcement 
+                  learning to multi-agent systems. We adopt three multi-robot collaboration tasks with difficult 
+                  variants in experiments. The results show that ReAd surpasses baselines in success rate, and
+                  also significantly <strong>decreases</strong> the <strong>interaction steps</strong> of agents and <strong>query rounds</strong> of LLMs.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!--/ Abstract. -->
+          <hr>
+          <!-- Method. -->
+          <div class="columns is-centered has-text-centered">
+              <div class="column is-four-fifths">
+                <h2 class="title is-3">Method</h2>
+                <div class="content align-text">
+                  <p>
+                      An overview of prompting and refinement. For each timestep \(t\), the LLM planner is given the history which contains states, actions, 
+                      and advantages, and prompted to generate a plan with the highest advantage. The pre-trained critic is used to evaluate the score of
+                      the generated action \(\mathbb{S}_{ReAd}(a_{t}^{i})\). If \(\mathbb{S}_{ReAd}(a_{t}^{i})<\epsilon\), the failed plan is used as a prompt, 
+                      and the LLM planer is asked to refine the policy until the \(\mathbb{S}_{ReAd}(a_{t}^{i})>\epsilon\) . The (refined) action is used to interact 
+                      with the environment, and the LLM planner is processed in the next step. In addition, we propose two different approaches called 
+                      <strong>ReAd-S</strong> and <strong>ReAd-J</strong>. ReAd-S will require LLM to plan for each robot separately in a sequential decision 
+                      manner, and ReAd-J will require LLM to generate planning results for all robots at once.
+                    </p>
+                </div>
+                <div class="content" style="margin-top: 30px;">
+                  <img src="./static/images/method.png" alt="" srcset="" />
+                </div>
+              </div>
+          </div>
+          <hr>
+          <!--/ Method. -->
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0.5rem;padding-right: 0.1rem;">
+        <div class="container is-max-desktop" style="max-width: 100%;">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              
+              <h2 class="title is-3">Experiments Exhibition</h2>
+              <div class="content align-text">
+                <p>
+                    We present Difficult Variants of RoCoBench (DV-RoCoBench) for embodied multi-robot collaboration, which is derived from RoCoBench.
+                    Below we will show how <strong>ReAd-S</strong>, <strong>ReAd-J</strong> and RoCo work on the three most difficult tasks. 
+                </p>
+              </div>
+                <div class="content align-text">
+                  <ul>
+                    <li><strong>Sweep Floor</strong>: There are some cubes on the table, and the two robots need to work together to sweep these cubes and dump them into the trash bin. <strong>Task Y3_G3</strong> indicates that the current task only needs to sweep <strong>three yellow</strong> and <strong>three green</strong> cubes.</li>
+                    <li><strong>Make Sandwich</strong>: There are some foods on the table, and the two robots must stack these foods in the exact order of the given recipe. <strong>Task recipe4</strong> means the recipe length of the current task is 9, <strong>task recipe3</strong> means the <strong>recipe length</strong> of the current task is 7.</li>
+                    <li><strong>Sort Cubes</strong>: There are three cubes on the table, and the three robots need to work together to place these cubes in their corresponding target positions. <strong>Task sort5</strong> indicates that there are two cubes in the current task whose <strong>distance</strong> from the target position is 3, and one cubes whose distance is 1.</li>
+                  </ul>  
+                </div>
+            </div>
+          </div>
+
+          <div class="columns is-centered">
+            <!-- Joint -->
+            <div class="column">
+              <div class="columns is-centered has-text-centered">
+                  <h4 class="title is-3">ReAd-J</h4>
+              </div>
+              <div class="content">
+                <!-- Env description-->
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/joint_33.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Y3_G3 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/joint_33/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/joint_33/steps13_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/joint_recipe4.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Recipe4 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/joint_recipe4/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/joint_recipe4/steps10_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/joint_sort5.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Sort5 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/joint_sort5/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/joint_sort5/steps4_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+
+            <!-- Seque-->
+            <div class="column">
+              <div class="columns is-centered has-text-centered">
+                  <h2 class="title is-3">ReAd-S</h2>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/seque_33.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Y3_G3 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/seque_33/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/seque_33/steps13_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/seque_recipe4.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Recipe4 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/seque_recipe4/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/seque_recipe4/steps10_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/seque_sort5.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Sort5 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/seque_sort5/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/seque_sort5/steps4_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+            </div>
+
+            <!-- RoCo-->
+            <div class="column">
+              <div class="columns is-centered has-text-centered">
+                  <h2 class="title is-3">RoCo</h2>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/roco_33.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Y3_G3 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/roco_33/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/roco_33/steps20_success_False.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/roco_recipe4.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Recipe4 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/roco_recipe4/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/roco_recipe4/steps15_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/roco_sort5.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Sort5 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/roco_sort5/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/roco_sort5/steps16_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+            </div>
+
+            <!-- ReAct-->
+            <div class="column">
+              <div class="columns is-centered has-text-centered">
+                  <h2 class="title is-3">ReAct</h2>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/react_33.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Y3_G3 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/react_33/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/react_33/steps15_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/react_recipe4.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Recipe4 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/react_recipe4/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/react_recipe4/steps10_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/react_sort5.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Sort5 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/react_sort5/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/react_sort5/steps11_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+            </div>
+            
+            <!-- MindAgent-->
+            <div class="column">
+              <div class="columns is-centered has-text-centered">
+                  <h2 class="title is-3">MindAgent</h2>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/mind_33.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Y3_G3 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/mind_33/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/mind_33/steps15_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/mind_recipe4.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Recipe4 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/mind_recipe4/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/mind_recipe4/steps11_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="content">
+                  <div class="columns is-centered">
+                      <div class="content">
+                          <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                              <source src="./static/videos/mind_sort5.mp4" type="video/mp4">
+                          </video>
+                          <div class="content" style="text-align: center; padding-top: 5px;">
+                              <span>
+                                  Task: Sort5 
+                              </span>
+                              <h4 style="font-size: 0.8em; color: #7db6f7">
+                                  <a target="_blank" href="./static/shows/mind_sort5/without_system.html">[LLM dialog]  &nbsp;
+                                  </a><a target="_blank" href="./static/shows/mind_sort5/steps7_success_True.html">[LLM dialog and prompts]</a>
+                              </h4>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+            </div>
+
+          </div>
+          
+          <hr>
+
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Forced Coordination</h2>
+              <div class="content align-text">
+                <p>
+                    <strong>Forced Coordination</strong> is a difficult task of <strong>Overcooked-AI</strong>. 
+                    We will show the complete interaction between <strong>ReAd-J</strong>, <strong>MindAgent</strong> and <strong>Central Plan</strong> on this task. 
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="columns is-centered">
+              <!-- ReAd-J-->
+              <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">ReAd-J</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <!-- <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/seque_reset2.mp4" type="video/mp4">
+                            </video> -->
+                            <img src="./static/images/forced_readj.gif" height="130" width="230" alt="" srcset="">
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/forced_readj/forced_readj.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/forced_readj/forced_readj_all.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+            
+              <!-- MindAgent -->
+              <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">MindAgent</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <!-- <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/seque_reset2.mp4" type="video/mp4">
+                            </video> -->
+                            <img src="./static/images/forced_mind.gif" height="130" width="230" alt="" srcset="">
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/forced_mind/forced_mind.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/forced_mind/forced_mind_all.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+              <!-- Central-->
+              <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">Central Plan</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <!-- <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/roco_reset2.mp4" type="video/mp4">
+                            </video> -->
+                            <img src="./static/images/forced_central.gif" height="130" width="230" alt="" srcset="">
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/forced_central/forced_central.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/forced_central/forced_central_all.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+          </div>
+
+          <hr>
+
+          
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Experiments Using LLama-3.1-70B-Instruct</h2>
+              <div class="content align-text">
+                <p>
+                  In addition, we use <strong>LLama-3.1-70B-Instruct</strong> to compare the performance of <strong>ReAd-J</strong>、<strong>ReAct</strong>、<strong>MindAgent</strong>
+                  、<strong>Reflexion</strong> and <strong>Central Planner</strong>.
+                  Specifically, we set the <strong>temperature</strong> of the model to 0 and the <strong>top_p</strong> to 0.1, take the default values for the other parameters of the model.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="columns is-centered">
+              <!-- Joint-->
+              <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">ReAd-J</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/llama70_joint_23.mp4" type="video/mp4">
+                            </video>
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                <span>
+                                    Task: Y2_G3 
+                                </span>
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/llama70_joint_23/without_system.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/llama70_joint_23/steps12_success_True.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+
+              <!-- RoCo-->
+              <!-- <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">RoCo</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/roco_reset2.mp4" type="video/mp4">
+                            </video>
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                <span>
+                                    Task: recipe3 
+                                </span>
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/roco_reset2/without_system.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/roco_reset2/steps20_success_True.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div> -->
+
+          </div>
+
+
+          <hr>
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Robustness Experiments</h2>
+              <div class="content align-text">
+                <p>
+                  In addition, we also designed <strong>robustness experiments</strong> to compare the robustness of <strong>ReAd-S</strong> and <strong>RoCo</strong>.
+                  Specifically, we reset the state of the environment after a certain environment interaction, but do not clear the historical conversation information, 
+                  in this setting we compare the performance of ReAd-S and RoCo when they complete the task. The setting of the example shown below is as follows: 
+                  In <strong>task recipe3</strong>, reset the environment state after fixing the <strong>second environment interaction</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="columns is-centered">
+              <!-- Seque-->
+              <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">ReAd-S</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/seque_reset2.mp4" type="video/mp4">
+                            </video>
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                <span>
+                                    Task: recipe3 
+                                </span>
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/seque_reset2/without_system.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/seque_reset2/steps11_success_True.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+
+              <!-- RoCo-->
+              <div class="column">
+                <div class="columns is-centered has-text-centered">
+                    <h3 class="title is-3">RoCo</h3>
+                </div>
+                <div class="content">
+                    <div class="columns is-centered">
+                        <div class="content">
+                            <video id="dollyzoom" height="130" width="230" autoplay controls muted loop playsinline style="padding-top: 20px;">
+                                <source src="./static/videos/roco_reset2.mp4" type="video/mp4">
+                            </video>
+                            <div class="content" style="text-align: center; padding-top: 5px;">
+                                <span>
+                                    Task: recipe3 
+                                </span>
+                                <h4 style="font-size: 0.8em; color: #7db6f7">
+                                    <a target="_blank" href="./static/shows/roco_reset2/without_system.html">[LLM dialog]  &nbsp;
+                                    </a><a target="_blank" href="./static/shows/roco_reset2/steps20_success_True.html">[LLM dialog and prompts]</a>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BibTeX -->
+    <section class="section">
+      <div class="container">
+        <h2 class="title is-3">BibTeX</h2>
+        <pre>
+@inproceedings{zhang2025towards,
+    title={Towards Efficient LLM Grounding for Embodied Multi-Agent Collaboration},
+    author={Zhang, Yang and Yang, Shixin and Bai, Chenjia and Wu, Fei and Li, Xiu and Wang, Zhen and Li, Xuelong},
+    booktitle={Findings of the Association for Computational Linguistics: ACL 2025},
+    pages={1663--1699},
+    year={2025},
+    address={Vienna, Austria},
+    publisher={Association for Computational Linguistics}
+}
+        </pre>
+      </div>
+    </section>
+
+      <footer class="footer">
+        <div class="container">
+
+          <div class="columns is-centered">
+            <div class="column is-8">
+              <div class="content">
+                  <p>
+                      This website is adapted from<a href="https://github.com/nerfies/nerfies.github.io"> Nerfies</a>, licensed
+                      under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+                        Commons Attribution-ShareAlike 4.0 International License.</a>
+                    </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+  </div>
+
+</body>
+</html>
